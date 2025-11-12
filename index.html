@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra: 50 Câu Thông Hiểu về Chuyển Hóa Glucid</title>
+    <style>
+        /* --- Cài đặt cơ bản và màu sắc --- */
+        :root {
+            --primary-color: #ffc107; /* Màu cam/vàng nhạt (Thông hiểu) */
+            --primary-hover: #e0a800;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #343a40;
+            --level-thonghieu: #ffc107; 
+            --explanation-bg: #fffbe6; /* Nền vàng nhạt */
+            --explanation-text: #856404; /* Text nâu vàng */
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: var(--card-bg);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: var(--primary-hover);
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--primary-hover);
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 1.1em;
+            color: #6c757d;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        /* --- Định dạng Thẻ Câu Hỏi (Question Card) --- */
+        .question-card {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #495057;
+            word-wrap: break-word;
+        }
+        
+        .question-level {
+            font-style: italic;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+            color: var(--level-thonghieu);
+        }
+
+        /* --- Định dạng Đáp án (Options) --- */
+        .options label {
+            display: block;
+            margin: 8px 0;
+            padding: 10px;
+            background-color: #f1f1f1;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border: 1px solid transparent;
+            word-wrap: break-word;
+        }
+
+        .options label:hover {
+            background-color: #e2e6ea;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        /* --- Hiệu ứng Chấm điểm --- */
+        .selected-correct {
+            background-color: var(--success-color) !important;
+            color: white;
+            border-color: var(--success-color) !important;
+        }
+
+        .selected-incorrect {
+            background-color: var(--error-color) !important;
+            color: white;
+            border-color: var(--error-color) !important;
+        }
+
+        .unselected-correct {
+            background-color: #d4edda; 
+            border: 2px dashed var(--success-color);
+            color: var(--success-color);
+        }
+
+        .question-card.incorrect-card {
+            border: 1px solid var(--error-color);
+            box-shadow: 0 0 5px rgba(220, 53, 69, 0.5);
+        }
+
+        .question-card.correct-card {
+            border: 1px solid var(--success-color);
+        }
+
+        /* --- Định dạng Giải thích (Explanation) --- */
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            border-left: 5px solid var(--explanation-text);
+            background-color: var(--explanation-bg);
+            color: var(--explanation-text);
+            border-radius: 4px;
+            font-style: italic;
+            font-size: 0.9em;
+            display: none; 
+            word-wrap: break-word;
+        }
+
+        .explanation strong {
+            font-style: normal;
+        }
+
+        /* --- Định dạng Nút (Buttons) --- */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            font-weight: bold;
+            flex-grow: 1;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-redo {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-redo:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        /* --- Kết quả Tổng quát --- */
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🧠 Bài Kiểm Tra: 50 Câu Thông Hiểu về Chuyển Hóa Glucid</h1>
+    <h2>Mức độ: Thông hiểu (Dựa trên tài liệu 'Chuyển hóa Glucid')</h2>
+
+    <form id="quizForm">
+        </form>
+
+    <div class="controls">
+        <button type="button" class="btn btn-submit" onclick="scoreQuiz()">Nộp Bài & Chấm Điểm</button>
+        <button type="button" class="btn btn-redo" onclick="resetQuiz()">Làm Lại</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    // --- KHỐI DỮ LIỆU CÂU HỎI (50 CÂU THÔNG HIỂU) ---
+    // Đã sửa lỗi định dạng ký hiệu hóa học sang HTML (ví dụ: Na+ thành Na<sup>+</sup>, G6P thành G6P)
+    // Đáp án: 0=A, 1=B, 2=C, 3=D
+    const quizData = [
+        // --- TIÊU HÓA & HẤP THU (10 câu) ---
+        {
+            q: "Tại sao Amylase nước bọt bị ngừng hoạt động khi thức ăn xuống đến dạ dày?",
+            a: ["Vì nó đã được tiêu hóa hết", "Vì nồng độ muối khoáng ở dạ dày quá cao", "Vì môi trường acid mạnh của dạ dày làm biến tính enzym", "Vì Amylase dạ dày thay thế"],
+            c: 2, 
+            exp: "Amylase nước bọt hoạt động tốt ở pH trung tính; môi trường acid (pH ~ 2) của dạ dày làm nó bị biến tính và ngừng hoạt động.",
+            color: 2
+        },
+        {
+            q: "Tại sao Galactose có tốc độ hấp thu nhanh nhất qua màng tế bào ruột (110 so với Glucose 100)?",
+            a: ["Do khối lượng phân tử nhỏ nhất", "Do sử dụng kênh vận chuyển độc lập với Na<sup>+</sup>", "Do có ái lực cao nhất với chất mang vận chuyển tích cực SGLT1", "Do được hấp thu bằng khuếch tán thụ động"],
+            c: 2,
+            exp: "Galactose và Glucose được hấp thu bằng vận chuyển tích cực (đồng vận chuyển Na<sup>+</sup>) qua chất mang **SGLT1**. Galactose có ái lực với chất mang này cao hơn Glucose, dẫn đến tốc độ hấp thu nhanh hơn.",
+            color: 2
+        },
+        {
+            q: "Khi Glucose được vận chuyển tích cực vào tế bào ruột, điều gì xảy ra với ion Na<sup>+</sup>?",
+            a: ["Ion Na<sup>+</sup> được bơm ra ngoài tế bào ngay lập tức bằng Na<sup>+</sup>-ATPase", "Ion Na<sup>+</sup> được vận chuyển đồng thời với Glucose vào trong tế bào", "Ion Na<sup>+</sup> khuếch tán thụ động vào máu", "Ion Na<sup>+</sup> được chuyển thành K<sup>+</sup>"],
+            c: 1,
+            exp: "Glucose được vận chuyển vào tế bào cùng với ion **Na<sup>+</sup>** (đồng vận chuyển) nhờ chất mang **SGLT1**, theo gradient nồng độ Na<sup>+</sup>.",
+            color: 2
+        },
+        {
+            q: "Tại sao Cellulose không được tiêu hóa ở người nhưng vẫn có vai trò quan trọng trong dinh dưỡng?",
+            a: ["Nó được hấp thu nguyên vẹn và cung cấp năng lượng", "Nó là chất xúc tác cho quá trình tiêu hóa protein", "Nó giúp tạo khối phân, kích thích nhu động ruột, phòng ngừa táo bón", "Nó được chuyển hóa thành chất béo dự trữ"],
+            c: 2,
+            exp: "Cellulose là chất xơ không được tiêu hóa vì cơ thể người thiếu enzym cellobiase, nhưng nó có vai trò cơ học là tăng khối lượng phân và kích thích nhu động ruột.",
+            color: 2
+        },
+        {
+            q: "Nếu một người bị thiếu hụt enzym Lactase (không dung nạp lactose), triệu chứng tiêu hóa nào thường gặp nhất sau khi uống sữa?",
+            a: ["Táo bón nặng", "Tiêu chảy, đầy hơi, khó tiêu", "Hạ đường huyết nghiêm trọng", "Nôn mửa ngay lập tức"],
+            c: 1,
+            exp: "Lactose không được tiêu hóa sẽ kéo nước vào lòng ruột gây **tiêu chảy thẩm thấu**, đồng thời bị vi khuẩn lên men tạo khí gây đầy hơi và khó tiêu.",
+            color: 2
+        },
+        {
+            q: "Tại sao sản phẩm thủy phân cuối cùng của Glucid phải là Monosaccarid mới được hấp thu?",
+            a: ["Vì Monosaccarid có vị ngọt nhất", "Vì chỉ Monosaccarid mới tan trong nước", "Vì màng tế bào ruột chỉ có chất mang cho Monosaccarid", "Vì Disaccarid và Polysaccarid có độc tính"],
+            c: 2,
+            exp: "Chất mang vận chuyển qua màng tế bào ruột non có tính đặc hiệu cao, chỉ nhận diện và vận chuyển các Monosaccarid (Glucose, Fructose, Galactose).",
+            color: 2
+        },
+        {
+            q: "Phần lớn (90%) quá trình tiêu hóa tinh bột xảy ra ở ruột non nhờ Amylase tụy. Đặc điểm nào của Amylase tụy giúp nó hiệu quả hơn Amylase nước bọt?",
+            a: ["Nó có hoạt tính ở pH acid", "Nó không cần Cl<sup>-</sup> để hoạt động", "Nó có nồng độ cao hơn và được hoạt hóa tối ưu ở pH ruột non", "Nó có khả năng cắt liên kết 1,6-&alpha;-glucosid"],
+            c: 2,
+            exp: "Amylase tụy được tiết với nồng độ rất cao vào tá tràng và hoạt động tối ưu trong môi trường trung tính/kiềm nhẹ của ruột non, khác với Amylase nước bọt đã bị ngừng hoạt động ở dạ dày.",
+            color: 2
+        },
+        {
+            q: "Điều gì xảy ra với Monosaccarid khi chúng được vận chuyển từ tế bào ruột vào máu tĩnh mạch cửa?",
+            a: ["Chúng được dự trữ ngay lập tức dưới dạng Glycogen", "Chúng được vận chuyển qua GLUT2 vào máu", "Chúng được chuyển hóa thành Acetyl CoA ngay tại ruột", "Chúng được vận chuyển bằng Na<sup>+</sup>-ATPase"],
+            c: 1,
+            exp: "Sau khi vào tế bào ruột, Monosaccarid (chủ yếu là Glucose) được vận chuyển ra màng đáy vào máu bằng chất vận chuyển **GLUT2**.",
+            color: 2
+        },
+        {
+            q: "Điều gì quyết định tốc độ hấp thu Glucid, theo tài liệu?",
+            a: ["Tổng lượng ATP có sẵn trong tế bào", "Sự có mặt của Fe<sup>2+</sup>", "Tốc độ thải CO<sub>2</sub>", "Bản chất của Glucid (loại Monosaccarid)"],
+            c: 3,
+            exp: "Tài liệu so sánh tốc độ hấp thu của các monosaccarid khác nhau (Galactose 110, Glucose 100, Fructose 43), cho thấy **bản chất của Glucid** (loại monosaccarid) là yếu tố quyết định tốc độ.",
+            color: 2
+        },
+        {
+            q: "Tại sao việc hấp thu Glucose qua vận chuyển tích cực lại tốn năng lượng?",
+            a: ["Vì nó đi theo gradient nồng độ Glucose", "Vì năng lượng cần để duy trì gradient nồng độ Na<sup>+</sup> thấp trong tế bào", "Vì chất mang SGLT1 cần thủy phân ATP trực tiếp", "Vì quá trình này giải phóng CO<sub>2</sub>"],
+            c: 1,
+            exp: "Vận chuyển tích cực thứ cấp này tiêu tốn năng lượng gián tiếp, dùng ATP để vận hành **Bơm Na<sup>+</sup>-ATPase**, duy trì nồng độ Na<sup>+</sup> thấp trong tế bào, tạo gradient giúp kéo Glucose vào.",
+            color: 2
+        },
+        // --- CHUYỂN HÓA GLUCOSE (20 câu) ---
+        {
+            q: "Tại sao sự khác biệt giữa Hexokinase (mô ngoại vi) và Glucokinase (gan) lại quan trọng trong điều hòa đường huyết?",
+            a: ["Glucokinase tạo ra nhiều ATP hơn Hexokinase", "Hexokinase chỉ hoạt động khi có Insulin", "Glucokinase cho phép gan 'gom' Glucose máu khi nồng độ cao (sau ăn) nhờ ái lực thấp", "Hexokinase cho phép tế bào mô ngoại vi 'nhả' Glucose vào máu"],
+            c: 2,
+            exp: "Glucokinase có Km cao (**ái lực thấp**), nên chỉ hoạt động mạnh khi Glucose máu cao, cho phép gan chuyển hóa Glucose dư thừa để hạ đường huyết. Hexokinase có ái lực cao giúp các mô luôn có đủ **G6P** ngay cả khi đường máu thấp.",
+            color: 2
+        },
+        {
+            q: "Trong điều kiện thiếu oxy (kỵ khí), tại sao Acid Pyruvic được chuyển thành Acid Lactic thay vì Acetyl CoA?",
+            a: ["Vì Acetyl CoA chỉ có ở ty thể", "Vì Acid Lactic là sản phẩm cuối cùng luôn luôn có", "Vì phản ứng này giúp tái tạo NAD<sup>+</sup> cần thiết cho đường phân tiếp diễn", "Vì enzym LDH không bị ức chế bởi ATP"],
+            c: 2,
+            exp: "Phản ứng tạo Lactate (xúc tác bởi LDH) sử dụng **NADH** và tái tạo **NAD<sup>+</sup>**, chất cần thiết để duy trì phản ứng đường phân tạo ATP ở bào tương trong điều kiện không có oxy.",
+            color: 2
+        },
+        {
+            q: "Ý nghĩa sinh học quan trọng nhất của con đường Hexose Monophosphat (Pentose Phosphat) là gì?",
+            a: ["Là nguồn cung cấp ATP dồi dào nhất", "Là con đường chính để dự trữ năng lượng", "Là nguồn cung cấp **NADPH** và **Ribose-5-phosphat** cho tổng hợp", "Là con đường duy nhất chuyển hóa Fructose"],
+            c: 2,
+            exp: "Vai trò chính là cung cấp **NADPH** (cho tổng hợp khử, bảo vệ khỏi oxy hóa) và **Ribose-5-phosphat** (cho tổng hợp acid nucleic).",
+            color: 2
+        },
+        {
+            q: "Tại sao Fructose 2,6-diphosphat được xem là chất điều hòa mạnh nhất của đường phân ở Gan?",
+            a: ["Vì nó hoạt hóa Hexokinase", "Vì nó ức chế Glucokinase", "Vì nó là chất hoạt hóa mạnh mẽ của **PFK-1** và ức chế **Fructose 1,6-bisphosphatase**", "Vì nó là sản phẩm cuối cùng của đường phân"],
+            c: 2,
+            exp: "Fructose 2,6-diphosphat là chất hoạt hóa dị lập thể; nó kích thích enzym **tạo đường phân** (PFK-1) và ức chế enzym **tạo đường mới** (Fructose 1,6-bisphosphatase), đảm bảo sự điều chỉnh ngược chiều của hai con đường.",
+            color: 2
+        },
+        {
+            q: "Giải thích tại sao Acid Pyruvic bị ứ đọng và tăng cao trong máu khi thiếu Vitamin B<sub>1</sub> (Beri-beri)?",
+            a: ["Vì B<sub>1</sub> cần cho sự thoái hóa Acid Lactic", "Vì B<sub>1</sub> là co-enzym của **Pyruvat Dehydrogenase** (chuyển Pyruvat thành Acetyl CoA)", "Vì B<sub>1</sub> ức chế đường phân", "Vì B<sub>1</sub> cần cho sự tổng hợp Glycogen"],
+            c: 1,
+            exp: "Vitamin B<sub>1</sub> (dạng TPP) là co-enzym của phức hợp **Pyruvat Dehydrogenase** (chuyển Pyruvat thành Acetyl CoA) và Alpha-ketoglutarat Dehydrogenase. Thiếu B<sub>1</sub> làm Pyruvat không thể đi vào ty thể để oxy hóa, gây ứ đọng.",
+            color: 2
+        },
+        {
+            q: "Tại sao Glucose được giải phóng từ Glycogen cơ không thể đi vào máu, trong khi Glycogen gan có thể?",
+            a: ["Vì Glycogen cơ có cấu trúc khác Glycogen gan", "Vì cơ thiếu enzym Glycogen Phosphorylase", "Vì cơ thiếu enzym **Glucose-6-phosphatase** (G6Pase)", "Vì Glucose được sử dụng ngay lập tức cho sự co cơ"],
+            c: 2,
+            exp: "Thoái hóa Glycogen ở cả Gan và Cơ đều tạo ra Glucose-6-phosphat (G6P). Gan có enzym **G6Pase** để chuyển G6P thành Glucose tự do đi vào máu. Cơ thiếu G6Pase, nên G6P phải đi tiếp vào đường phân để tạo năng lượng tại chỗ.",
+            color: 2
+        },
+        {
+            q: "Tại sao Hồng cầu gần như chỉ sử dụng Glucose làm nguồn năng lượng chính?",
+            a: ["Vì Glucose là chất chống oxy hóa mạnh nhất", "Vì Hồng cầu có thể tạo Glucose mới từ Acid béo", "Vì Hồng cầu không có **Ty thể** để thực hiện hô hấp hiếu khí", "Vì Hồng cầu có PFK-1 hoạt động mạnh nhất"],
+            c: 2,
+            exp: "Hồng cầu là tế bào duy nhất không có **Ty thể** nên nó không thể thực hiện hô hấp hiếu khí (Chu trình Krebs), buộc phải phụ thuộc vào đường phân kỵ khí (thoái hóa Glucose thành Lactate) để tạo ATP.",
+            color: 2
+        },
+        {
+            q: "Sự luân chuyển Lactate từ cơ về gan để tổng hợp Glucose (**Chu trình Cori**) có ý nghĩa sinh học nào?",
+            a: ["Tăng tổng hợp Protein cơ", "Thải Acid Lactic dư thừa và **duy trì Glucose máu** khi hoạt động mạnh", "Là nguồn cung cấp Acetyl CoA cho gan", "Tạo ra Vitamin C cho cơ thể"],
+            c: 1,
+            exp: "Chu trình Cori giúp loại bỏ Acid Lactic (sản phẩm thải kỵ khí) khỏi cơ, đồng thời sử dụng nó để **tân tạo Glucose** ở gan, Glucose này quay lại cơ để tiếp tục cung cấp năng lượng.",
+            color: 2
+        },
+        {
+            q: "Tại sao Acid béo không thể được sử dụng làm cơ chất trực tiếp để tân tạo Glucose ở người?",
+            a: ["Vì Acid béo được chuyển hóa hoàn toàn thành Ketone", "Vì phản ứng thoái hóa Acid béo tạo **Acetyl CoA là không thuận nghịch**", "Vì Acid béo là cơ chất độc cho tế bào gan", "Vì cần lượng lớn NADPH để chuyển hóa Acid béo"],
+            c: 1,
+            exp: "Thoái hóa Acid béo tạo ra Acetyl CoA. Phản ứng chuyển Pyruvat thành Acetyl CoA là **không thuận nghịch**, nên Acetyl CoA không thể quay lại tạo Pyruvat và Glucose. (Trừ Acid béo có số carbon lẻ tạo Propionyl CoA).",
+            color: 2
+        },
+        {
+            q: "Tại sao Glucuronic acid (sản phẩm con đường Uronic) lại quan trọng trong việc bảo vệ cơ thể khỏi các chất độc?",
+            a: ["Vì nó là chất chống oxy hóa mạnh", "Vì nó tạo liên kết ổn định với DNA", "Vì nó tham gia phản ứng **liên hợp**, tăng tính tan trong nước của các chất độc để dễ đào thải", "Vì nó là tiền chất của Hormon Steroid"],
+            c: 2,
+            exp: "Glucuronic acid tham gia phản ứng **liên hợp (conjugation)** với các chất nội và ngoại sinh (thuốc, bilirubin...), làm các chất này phân cực hơn, dễ tan trong nước hơn và dễ dàng được đào thải qua nước tiểu/mật.",
+            color: 2
+        },
+        {
+            q: "Quá trình nào được kích hoạt chủ yếu để duy trì Glucose máu khi nhịn đói kéo dài?",
+            a: ["Đường phân (Glycolysis)", "Tổng hợp Glycogen (Glycogenesis)", "**Tân tạo đường** (Gluconeogenesis)", "Thoái hóa Acid béo"],
+            c: 2,
+            exp: "Khi Glycogen dự trữ cạn kiệt (sau 12-18 giờ nhịn đói), cơ thể chuyển sang **Tân tạo đường** (từ Lactate, Glycerin, Acid amin) để cung cấp Glucose cho não và Hồng cầu.",
+            color: 2
+        },
+        {
+            q: "Trong điều kiện ái khí, Acid Pyruvic được chuyển vào Ty thể để tạo Acetyl CoA. Phản ứng này là **bắt buộc** vì lý do nào sau đây?",
+            a: ["Acetyl CoA phải được tổng hợp ở bào tương", "Phản ứng Pyruvat &rarr; Acetyl CoA không cần ATP", "**Chu trình Krebs** chỉ có ở Ty thể", "Phản ứng này không thuận nghịch"],
+            c: 2,
+            exp: "Acetyl CoA là chất tham gia **Chu trình Krebs** (Citrat) - quá trình tạo ra phần lớn năng lượng từ Glucose. Chu trình Krebs chỉ diễn ra trong Ty thể.",
+            color: 2
+        },
+        {
+            q: "Nếu một chất ức chế enzym Pyruvat Kinase (enzym cuối cùng của đường phân) thì hậu quả trực tiếp nào sẽ xảy ra?",
+            a: ["Tăng tạo Lactate", "Tăng Glucose máu", "**Giảm đáng kể ATP** tạo ra từ đường phân", "Giảm tổng hợp Glycogen"],
+            c: 2,
+            exp: "Pyruvat Kinase xúc tác phản ứng tạo 2 ATP trực tiếp từ PEP. Nếu bị ức chế, ATP tạo ra từ đường phân sẽ giảm mạnh (từ 4 thành 2 ATP tổng cộng), và PEP sẽ ứ đọng.",
+            color: 2
+        },
+        {
+            q: "Tại sao PFK-1 (Phosphofructokinase) được coi là **cổng vào** của con đường đường phân?",
+            a: ["Vì nó tạo ra G6P", "Vì nó là enzym đầu tiên của đường phân", "Vì nó xúc tác phản ứng quan trọng nhất, **không thuận nghịch** và là điểm điều hòa chính", "Vì nó được kích hoạt bởi Insulin"],
+            c: 2,
+            exp: "PFK-1 xúc tác phản ứng F6P &rarr; F1,6BP, là phản ứng không thuận nghịch chính, quyết định tốc độ của toàn bộ con đường, và là điểm điều hòa mạnh nhất của đường phân.",
+            color: 2
+        },
+        {
+            q: "Việc **Oxy hóa Glyceraldehyd 3-phosphat** thành 1,3-diphosphoglycerat có ý nghĩa gì đối với đường phân?",
+            a: ["Là phản ứng duy nhất tạo ATP", "Là phản ứng duy nhất tạo CO<sub>2</sub>", "Là phản ứng tạo **NADH** (sau đó tạo ATP ở Ty thể) và tạo chất giàu năng lượng", "Là phản ứng cần ATP"],
+            c: 2,
+            exp: "Đây là phản ứng duy nhất của đường phân tạo ra **NADH** (cung cấp năng lượng trong điều kiện hiếu khí) và tạo ra 1,3-diphosphoglycerat (chất giàu năng lượng, tạo ATP trực tiếp ở bước sau).",
+            color: 2
+        },
+        {
+            q: "Tại sao **Não** phải ưu tiên sử dụng Glucose và bị tổn thương nặng khi hạ đường huyết?",
+            a: ["Não thiếu Ty thể", "Glucose là chất duy nhất có thể đi qua hàng rào máu não", "Các chất khác như Acid béo không đi qua hàng rào máu não dễ dàng, và Glucose là nguồn năng lượng ổn định nhất", "Não không có enzym thoái hóa Acid béo"],
+            c: 2,
+            exp: "Mặc dù Thể Ketone có thể được sử dụng khi đói kéo dài, Acid béo không thể qua hàng rào máu não. **Glucose** là nguồn năng lượng chính và ổn định nhất, nên sự thiếu hụt Glucose ảnh hưởng trực tiếp đến chức năng thần kinh.",
+            color: 2
+        },
+        {
+            q: "Trong quá trình Tân tạo đường (**Gluconeogenesis**), Oxaloacetat được chuyển thành Phosphoenolpyruvat (PEP) bằng cách nào?",
+            a: ["Thủy phân trực tiếp", "Carboxyl hóa", "Sử dụng **PEP Carboxykinase**", "Sử dụng Pyruvat Kinase"],
+            c: 2,
+            exp: "Vì Pyruvat Kinase trong đường phân là không thuận nghịch, nên cần 2 enzym mới: **Pyruvat Carboxylase** (Pyruvat &rarr; Oxaloacetat) và **PEP Carboxykinase** (Oxaloacetat &rarr; PEP) để vượt qua bước này.",
+            color: 2
+        },
+        {
+            q: "Vai trò chính của **NADPH** được tạo ra từ con đường Pentose Phosphat là gì?",
+            a: ["Tham gia Chuỗi hô hấp tế bào", "Cung cấp năng lượng cho Bơm Na<sup>+</sup>-ATPase", "Duy trì Glutathion khử (chống Oxy hóa) và tổng hợp Acid béo/ Steroid", "Tái tạo NAD<sup>+</sup>"],
+            c: 2,
+            exp: "NADPH là co-enzym cần thiết cho các phản ứng sinh tổng hợp khử (Acid béo, Steroid) và **bảo vệ tế bào khỏi stress Oxy hóa** bằng cách duy trì Glutathion ở dạng khử.",
+            color: 2
+        },
+        {
+            q: "Phản ứng nào sau đây được coi là **liên kết** giữa đường phân và Chu trình Krebs?",
+            a: ["Glucose &rarr; G6P", "Pyruvat &rarr; Lactate", "**Pyruvat &rarr; Acetyl CoA**", "F6P &rarr; F1,6BP"],
+            c: 2,
+            exp: "Phản ứng **Pyruvat &rarr; Acetyl CoA** là phản ứng oxy hóa khử Pyruvat (sản phẩm cuối đường phân) thành Acetyl CoA (chất tham gia Chu trình Krebs), diễn ra ở Ty thể.",
+            color: 2
+        },
+        {
+            q: "Điều gì sẽ xảy ra nếu PFK-1 và Fructose 1,6-bisphosphatase cùng được hoạt hóa đồng thời?",
+            a: ["Tăng nhanh tốc độ tạo ATP", "Tăng tốc độ luân chuyển Glucose", "Dẫn đến **Chu trình vô ích** (Futile Cycle) và lãng phí ATP dưới dạng nhiệt", "Ức chế Chu trình Krebs"],
+            c: 2,
+            exp: "Nếu cả hai enzym này đều hoạt động, F6P sẽ chuyển thành F1,6BP (tiêu hao ATP) và F1,6BP lại chuyển ngược thành F6P (giải phóng Pi), không tạo ra sản phẩm ròng, lãng phí năng lượng dưới dạng nhiệt.",
+            color: 2
+        },
+        // --- CHUYỂN HÓA GLYCOGEN (10 câu) ---
+        {
+            q: "Tại sao Glycogen được cấu tạo có nhiều nhánh lại có ưu điểm hơn Tinh bột có ít nhánh?",
+            a: ["Cấu trúc nhánh làm Glycogen nặng hơn", "Nhiều nhánh tạo ra nhiều đầu không khử, giúp **Tăng tốc độ tổng hợp và thoái hóa**", "Cấu trúc nhánh giúp Glycogen ít tan hơn", "Nó là Polysaccarid duy nhất có thể vận chuyển qua máu"],
+            c: 1,
+            exp: "Cấu trúc phân nhánh tạo ra nhiều 'đầu' non-reducing. Các enzym **Glycogen Synthase** và **Phosphorylase** hoạt động tại các đầu này, do đó Glycogen có thể được tổng hợp và thoái hóa cùng lúc ở nhiều điểm, rất nhanh.",
+            color: 2
+        },
+        {
+            q: "Phản ứng UDP-Glucose &rarr; Glycogen (do Glycogen Synthase xúc tác) được hoạt hóa bằng chất nào?",
+            a: ["Acetyl CoA", "**Glucose-6-phosphat** (G6P)", "Glucagon", "Fructose"],
+            c: 1,
+            exp: "**Glucose-6-phosphat** (sản phẩm đầu tiên của Glucose đi vào tế bào) là chất hoạt hóa dị lập thể chính của Glycogen Synthase (dạng B không hoạt động).",
+            color: 2
+        },
+        {
+            q: "Khi một người tập thể dục gắng sức, Adrenalin tăng cao. Điều này ảnh hưởng như thế nào đến Glycogenolysis ở cơ và gan?",
+            a: ["Chỉ kích thích thoái hóa Glycogen ở cơ", "Chỉ kích thích thoái hóa Glycogen ở gan", "Kích thích thoái hóa Glycogen ở **cả cơ và gan**, nhưng mục đích khác nhau", "Ức chế thoái hóa Glycogen để bảo tồn năng lượng"],
+            c: 2,
+            exp: "Adrenalin kích thích thoái hóa Glycogen ở cả hai: **Cơ** dùng G6P tạo ATP cho co cơ; **Gan** chuyển G6P thành Glucose để tăng đường máu cung cấp cho toàn cơ thể (đáp ứng 'chiến đấu hay bỏ chạy').",
+            color: 2
+        },
+        {
+            q: "Vai trò của **UDP-Glucose** trong tổng hợp Glycogen là gì?",
+            a: ["Là enzym tạo liên kết 1,6-&alpha;", "Là chất cung cấp năng lượng ATP", "Là dạng Glucose đã được **hoạt hóa**, cung cấp Glucose cho Glycogen Synthase", "Là chất hoạt hóa Phosphorylase"],
+            c: 2,
+            exp: "UDP-Glucose là dạng Glucose được hoạt hóa (nhờ năng lượng từ UTP), giúp phản ứng gắn Glucose vào chuỗi Glycogen của Glycogen Synthase trở nên dễ dàng về mặt năng lượng.",
+            color: 2
+        },
+        {
+            q: "Quá trình điều hòa **Glycogen Phosphorylase** (thoái hóa Glycogen) được thực hiện bằng cơ chế nào?",
+            a: ["Hoạt hóa bởi Acetyl CoA", "Biến đổi đồng lập thể bởi F1,6BP", "Điều hòa bằng cơ chế **Phosphoryl hóa** (hoạt hóa) và **Dephosphoryl hóa** (bất hoạt)", "Ức chế bởi Insulin"],
+            c: 2,
+            exp: "Glycogen Phosphorylase được điều hòa bằng **Phosphoryl hóa** (thêm nhóm P - do Glucagon/Adrenalin) để trở nên hoạt động, và Dephosphoryl hóa (bỏ nhóm P - do Insulin) để trở nên bất hoạt.",
+            color: 2
+        },
+        {
+            q: "Tại sao **Glycogen cơ** không bị cạn kiệt ngay cả khi nhịn đói lâu ngày?",
+            a: ["Vì Acid béo được chuyển thành Glycogen cơ", "Vì Glycogen cơ chỉ được huy động bởi **Adrenalin** chứ không bởi Glucagon", "Vì Glycogen cơ được bổ sung từ Glucose máu liên tục", "Vì cơ có khả năng tự Tân tạo đường"],
+            c: 1,
+            exp: "Glycogen cơ được huy động chủ yếu để đáp ứng nhu cầu năng lượng của cơ (G6P &rarr; đường phân), và nó chỉ đáp ứng với **Adrenalin** (khi tập thể dục) chứ không đáp ứng với Glucagon (hormone báo đói), do đó được bảo toàn lâu hơn khi nhịn đói.",
+            color: 2
+        },
+        {
+            q: "Trong quá trình tổng hợp Glycogen, vai trò của **Glycogenin** là gì?",
+            a: ["Là enzym tách nhánh", "Là chất hoạt hóa Glucokinase", "Là **protein mồi (primer)** tự glycosyl hóa để Glycogen Synthase có thể bắt đầu kéo dài", "Là chất ổn định G6P"],
+            c: 2,
+            exp: "Glycogen Synthase chỉ có thể kéo dài một chuỗi Glycogen có sẵn. **Glycogenin** là một protein tự glycosyl hóa, tạo ra một chuỗi Glucose mồi ngắn, nơi Glycogen Synthase có thể bắt đầu làm việc.",
+            color: 2
+        },
+        {
+            q: "Sự **Dephosphoryl hóa** (loại bỏ nhóm P) của Glycogen Phosphorylase sẽ gây ra tác dụng nào?",
+            a: ["Kích thích thoái hóa Glycogen", "Ức chế tổng hợp Protein", "Làm Glycogen Phosphorylase trở nên **bất hoạt**, ức chế thoái hóa Glycogen", "Hoạt hóa PFK-1"],
+            c: 2,
+            exp: "Glycogen Phosphorylase là enzym **hoạt động** khi được phosphoryl hóa. Việc **dephosphoryl hóa** (do Insulin kích thích) sẽ làm nó bất hoạt, dẫn đến ức chế thoái hóa Glycogen.",
+            color: 2
+        },
+        {
+            q: "Tại sao Glucagon chỉ ảnh hưởng đến Glycogenolysis ở **Gan** mà không phải ở **Cơ**?",
+            a: ["Vì Glucagon không thể đi qua màng tế bào cơ", "Vì **Cơ thiếu receptor đặc hiệu** cho Glucagon", "Vì Cơ thiếu G6Pase", "Vì Glucagon chỉ hoạt hóa Glycogen Synthase"],
+            c: 1,
+            exp: "Glucagon (hormone báo đói) được tiết ra để tăng Glucose máu. **Cơ thiếu receptor** cho Glucagon và chỉ đáp ứng với Adrenalin.",
+            color: 2
+        },
+        {
+            q: "Vai trò của **Enzym tách nhánh** (Debranching Enzym) trong thoái hóa Glycogen là gì?",
+            a: ["Tạo Glucose-6-phosphat", "Thủy phân liên kết 1,4-&alpha;-glucosid", "Cắt bỏ liên kết **1,6-&alpha;-glucosid** tại điểm phân nhánh", "Tổng hợp thêm Glucose"],
+            c: 2,
+            exp: "Glycogen Phosphorylase không thể cắt liên kết 1,6-&alpha;. **Enzym tách nhánh** có vai trò kép: chuyển 3 Glucose (gần nhánh) và cắt liên kết 1,6-&alpha; để Phosphorylase tiếp tục làm việc.",
+            color: 2
+        },
+        // --- ĐIỀU HÒA VÀ BỆNH LÝ (10 câu) ---
+        {
+            q: "Sự xuất hiện **Glucose niệu** trong bệnh Đái tháo đường là do nguyên nhân nào?",
+            a: ["Tăng tái hấp thu Glucose ở ống thận", "Glucose máu vượt quá **ngưỡng hấp thu** (Tm) của thận", "Thiếu Insulin làm giảm lọc Glucose", "Tăng Glucagon làm tăng Glucose niệu"],
+            c: 1,
+            exp: "Khi Glucose máu tăng quá cao (> 1.8 g/L), **vượt quá khả năng hấp thu tối đa (Tm)** của ống thận, Glucose bị thải ra ngoài theo nước tiểu (Glucose niệu).",
+            color: 2
+        },
+        {
+            q: "Tại sao bệnh nhân thiếu **G6PD** (Glucose-6-phosphat Dehydrogenase) lại dễ bị **Tan máu** khi tiếp xúc với chất oxy hóa?",
+            a: ["Vì thiếu G6PD ngăn cản tạo ATP ở Hồng cầu", "Vì thiếu G6PD làm **giảm sản xuất NADPH**, giảm khả năng khử chất oxy hóa", "Vì G6PD là thành phần chính của Hemoglobin", "Vì G6PD cần cho tổng hợp Acid béo"],
+            c: 1,
+            exp: "**G6PD** là enzym đầu tiên của con đường Pentose Phosphat, tạo **NADPH**. NADPH cần thiết để duy trì Glutathion khử, bảo vệ Hồng cầu khỏi stress Oxy hóa (như thuốc, nhiễm trùng).",
+            color: 2
+        },
+        {
+            q: "Hậu quả sinh hóa trực tiếp của **Bệnh Gierke** (thiếu Glucose-6-phosphatase ở Gan) là gì?",
+            a: ["Glucose máu tăng cao", "Glucose máu giảm do **G6P không thể chuyển thành Glucose tự do** và G6P ứ đọng", "Tăng Lactate máu do G6P bị chuyển hết thành Lactate", "Thoái hóa Acid béo bị ức chế"],
+            c: 1,
+            exp: "Thiếu G6Pase làm **G6P không thoát ra được** (gây **hạ đường huyết**) và G6P ứ đọng chuyển hết thành Glycogen (Gan to) và Lactate (Lactate máu tăng).",
+            color: 2
+        },
+        {
+            q: "Tại sao **Insulin** kích thích tổng hợp Glycogen và ức chế tân tạo đường?",
+            a: ["Để cân bằng giữa ATP và NADPH", "Vì Insulin là hormone **đồng hóa** (sau ăn), cần tích trữ Glucose và ngừng sản xuất Glucose mới", "Để tăng Fructose máu", "Vì Insulin cần Calci để hoạt động"],
+            c: 1,
+            exp: "Insulin báo hiệu trạng thái **dư thừa Glucose** (sau ăn). Nó kích thích **Glycogenesis** (tích trữ) và ức chế **Gluconeogenesis** (ngừng sản xuất), giúp hạ Glucose máu.",
+            color: 2
+        },
+        {
+            q: "Sự tăng Acetyl CoA do thoái hóa Acid béo khi đói có tác dụng gì đối với Chuyển hóa Glucid?",
+            a: ["Kích thích Pyruvat Dehydrogenase", "Ức chế **Pyruvat Kinase** (đường phân) và hoạt hóa **Pyruvat Carboxylase** (tân tạo đường)", "Hoạt hóa PFK-1", "Kích thích Glycogen Phosphorylase"],
+            c: 1,
+            exp: "Acetyl CoA là dấu hiệu dư thừa Acid béo (nguồn năng lượng thay thế). Nó ức chế **Pyruvat Dehydrogenase** (ngăn Glucose đi tiếp) và hoạt hóa **Pyruvat Carboxylase** (khởi đầu Tân tạo đường), ưu tiên sử dụng Acid béo làm năng lượng.",
+            color: 2
+        },
+        {
+            q: "Tại sao bệnh nhân bị **Galactose máu** cổ điển cần phải loại bỏ Galactose khỏi chế độ ăn?",
+            a: ["Vì Galactose là chất độc thần kinh trực tiếp", "Vì thiếu Galactose-1-phosphat Uridyl Transferase làm **Galactose-1-phosphat bị ứ đọng** gây nhiễm độc", "Vì Galactose bị chuyển hóa thành Acid Lactic", "Vì Galactose làm tăng Insulin"],
+            c: 1,
+            exp: "Thiếu enzym GALT làm **Galactose-1-phosphat** ứ đọng trong tế bào (Gan, Não, Thủy tinh thể), gây độc tính, đặc biệt là **chậm phát triển trí tuệ** (nếu không điều trị sớm).",
+            color: 2
+        },
+        {
+            q: "Trong bệnh Đái tháo đường không kiểm soát, sự thiếu Insulin dẫn đến tăng thoái hóa Acid béo. Hậu quả trực tiếp của hiện tượng này là gì?",
+            a: ["Giảm Glucose máu", "Tăng Tổng hợp Protein", "Tăng **Acetyl CoA** và **Thể Ketone** máu", "Giảm Tân tạo đường"],
+            c: 2,
+            exp: "Thiếu Insulin làm cơ thể chuyển sang thoái hóa Lipid. Sự thoái hóa Acid béo tạo ra lượng lớn **Acetyl CoA** vượt quá khả năng xử lý của Chu trình Krebs, dẫn đến Acetyl CoA chuyển hóa thành **Thể Ketone** (Ketogenesis).",
+            color: 2
+        },
+        {
+            q: "Chất nào được xem là **chất trung gian** gắn kết Chuyển hóa Glucid với Chuyển hóa Lipid và Protein?",
+            a: ["Glucose", "Pyruvat", "**Acetyl CoA**", "Lactate"],
+            c: 2,
+            exp: "**Acetyl CoA** là sản phẩm trung gian chính, được tạo ra từ Pyruvat (Glucid), thoái hóa Acid béo (Lipid) và một số Acid amin (Protein). Nó là chất tham gia Chu trình Krebs hoặc Tổng hợp Lipid.",
+            color: 2
+        },
+        {
+            q: "Trong các cơ chế điều hòa Enzym, sự **Phosphoryl hóa** do Glucagon/Adrenalin tác động lên Glycogen Phosphorylase và Glycogen Synthase như thế nào?",
+            a: ["Hoạt hóa cả hai", "Bất hoạt cả hai", "Hoạt hóa **Phosphorylase** và Bất hoạt **Synthase**", "Bất hoạt Phosphorylase và Hoạt hóa Synthase"],
+            c: 2,
+            exp: "Đây là sự **Điều hòa ngược chiều** (Glucagon báo đói): Phosphoryl hóa làm **Phosphorylase** (Thoái hóa) **Hoạt động** và **Synthase** (Tổng hợp) **Bất hoạt**.",
+            color: 2
+        },
+        {
+            q: "Tại sao việc **loại trừ Galactose** khỏi chế độ ăn có thể làm **giảm** hầu hết các triệu chứng lâm sàng của Bệnh Galactose máu nhưng **không hồi phục** sự chậm phát triển trí tuệ?",
+            a: ["Vì Galactose không phải là nguyên nhân gây chậm phát triển", "Vì tổn thương **Não** xảy ra **rất sớm** (trước khi điều trị) và là **không thể đảo ngược**", "Vì Galactose tích tụ ở Thận không thể loại bỏ", "Vì Não cần Galactose để phát triển"],
+            c: 1,
+            exp: "Tổn thương thần kinh (chậm phát triển trí tuệ) do Galactose-1-phosphat ứ đọng xảy ra sớm trong giai đoạn sơ sinh. Nếu không chẩn đoán và điều trị ngay lập tức, tổn thương này là **vĩnh viễn** và **không thể hồi phục**.",
+            color: 2
+        },
+        // --- CHUYỂN HÓA CÁC ĐƯỜNG KHÁC (10 câu) ---
+        {
+            q: "Tại sao **Fructose** được chuyển hóa **nhanh hơn** Glucose ở Gan?",
+            a: ["Vì Fructose không đi vào Hexokinase", "Vì Fructose được chuyển hóa trực tiếp thành Pyruvat", "Vì sản phẩm **F1P bỏ qua bước điều hòa PFK-1** của đường phân", "Vì Fructose không cần ATP"],
+            c: 2,
+            exp: "Fructose được Fructokinase phosphoryl hóa thành **Fructose-1-phosphat (F1P)**. F1P được Aldolase B cắt thành Triose (DHA-P và GAP) và đi thẳng vào đường phân, **bỏ qua bước điều hòa chính (PFK-1)**, do đó tốc độ rất nhanh.",
+            color: 2
+        },
+        {
+            q: "Hậu quả của việc Fructose được chuyển hóa **quá nhanh** ở Gan là gì?",
+            a: ["Tăng Glucose máu", "**ATP** trong Gan bị tiêu hao nhanh chóng và **tăng sản xuất Lipid**", "Giảm tổng hợp Glycogen", "Tăng Galactose máu"],
+            c: 1,
+            exp: "Việc Fructokinase sử dụng ATP để tạo F1P rất nhanh, dẫn đến **ATP bị tiêu hao nhanh**. Triose tạo ra được chuyển thành Acetyl CoA và được sử dụng để **Tổng hợp Acid béo/Triacylglycerol (TG)**, gây Gan nhiễm mỡ.",
+            color: 2
+        },
+        {
+            q: "Tại sao Galactose máu **không tăng** khi một người bị thiếu Lactase (không dung nạp lactose)?",
+            a: ["Vì Lactose không được hấp thu", "Vì Galactose được chuyển hóa thành Fructose", "Vì **Lactose bị lên men** trước khi được thủy phân thành Galactose", "Vì Galactose được hấp thu nhưng chuyển hóa ngay tại Ruột"],
+            c: 2,
+            exp: "Lactose không được thủy phân thành Glucose và Galactose. Nó đi thẳng xuống ruột già, nơi bị vi khuẩn **lên men** thành Acid Lactic và khí. Do đó, Galactose không được tạo ra và hấp thu vào máu.",
+            color: 2
+        },
+        {
+            q: "Con đường **Polyol** (Glucose &rarr; Sorbitol &rarr; Fructose) có vai trò gì trong Tế bào sinh tinh?",
+            a: ["Cung cấp Acid Lactic", "Cung cấp **Fructose** làm nguồn năng lượng chính cho **Tinh trùng**", "Tạo Sorbitol giúp bảo vệ tế bào khỏi Oxy hóa", "Là con đường chính để Tổng hợp Protein"],
+            c: 1,
+            exp: "Trong Tế bào sinh tinh, Glucose &rarr; Fructose qua Sorbitol là con đường chính để tạo **Fructose**, chất này là nguồn năng lượng chính cho Tinh trùng khi chúng đã biệt hóa.",
+            color: 2
+        },
+        {
+            q: "Tại sao sự tích tụ **Sorbitol** trong Thủy tinh thể (do đường máu cao) lại gây ra Đục thủy tinh thể?",
+            a: ["Sorbitol là chất độc thần kinh", "Sorbitol được Glycosyl hóa", "**Sorbitol** là chất hoạt động **Thẩm thấu** mạnh, kéo nước vào gây phù nề tế bào Thủy tinh thể", "Sorbitol ức chế Hexokinase"],
+            c: 2,
+            exp: "**Sorbitol** là chất hoạt động **Thẩm thấu** (osmotic active). Khi Glucose máu cao, Aldose Reductase tạo ra nhiều Sorbitol. Sorbitol tích tụ, kéo nước vào tế bào Thủy tinh thể, làm tế bào trương phồng và gây **Đục thủy tinh thể**.",
+            color: 2
+        }
+    ];
+
+    // --- CÁC HÀM XỬ LÝ QUIZ (Đảm bảo tính ổn định) ---
+
+    // Hàm khởi tạo và hiển thị câu hỏi
+    function renderQuiz() {
+        try {
+            const form = document.getElementById('quizForm');
+            if (!form) return;
+            form.innerHTML = ''; 
+            
+            // Xáo trộn thứ tự câu hỏi
+            const shuffledData = [...quizData].map((item, index) => ({...item, originalIndex: index})).sort(() => Math.random() - 0.5);
+
+            shuffledData.forEach((item, index) => {
+                const qNum = index + 1;
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.setAttribute('data-original-index', item.originalIndex); // Lưu chỉ số gốc để chấm điểm chính xác
+
+                const levelText = document.createElement('div');
+                levelText.className = `question-level`;
+                levelText.textContent = `[Mức độ: Thông hiểu]`;
+                card.appendChild(levelText);
+
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = `Câu ${qNum}: ${item.q}`;
+                card.appendChild(questionText);
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                optionsDiv.id = `options-${qNum}`;
+                
+                if (Array.isArray(item.a)) {
+                    item.a.forEach((option, i) => {
+                        const label = document.createElement('label');
+                        const input = document.createElement('input');
+                        input.type = 'radio';
+                        input.name = `q${qNum}`;
+                        input.value = i;
+                        
+                        label.appendChild(input);
+                        label.appendChild(document.createTextNode(` ${String.fromCharCode(65 + i)}. ${option}`)); 
+                        optionsDiv.appendChild(label);
+                    });
+                } 
+                card.appendChild(optionsDiv);
+
+                const explanationDiv = document.createElement('div');
+                explanationDiv.className = 'explanation';
+                explanationDiv.id = `explanation-${qNum}`;
+                const strongEl = document.createElement('strong');
+                strongEl.textContent = 'Giải thích: ';
+                explanationDiv.appendChild(strongEl);
+                explanationDiv.appendChild(document.createTextNode(item.exp || 'Không có giải thích.'));
+                card.appendChild(explanationDiv);
+
+                form.appendChild(card);
+            });
+        } catch (error) {
+            const form = document.getElementById('quizForm');
+            if(form) form.innerHTML = "<p style='color:red;'>Đã xảy ra lỗi khi tải câu hỏi. Vui lòng kiểm tra console (F12).</p>";
+        }
+    }
+
+    // Hàm chấm điểm
+    function scoreQuiz() {
+         try {
+            const resultDiv = document.getElementById('result');
+            const form = document.getElementById('quizForm');
+            if (!form || !resultDiv) return;
+            let score = 0;
+            const totalQuestions = quizData.length;
+
+            const renderedQuestions = form.querySelectorAll('.question-card');
+            
+            renderedQuestions.forEach((card, index) => {
+                const qNum = index + 1;
+                const originalIndex = parseInt(card.getAttribute('data-original-index'));
+                const item = quizData[originalIndex]; // Lấy câu hỏi từ data gốc
+
+                const nameAttribute = `q${qNum}`;
+                const selectedOption = form.querySelector(`input[name="${nameAttribute}"]:checked`);
+                
+                const explanationDiv = card.querySelector('.explanation');
+                const optionsDiv = card.querySelector('.options');
+                
+                if (!item || !explanationDiv || !optionsDiv) return;
+
+                card.classList.remove('incorrect-card', 'correct-card');
+                optionsDiv.querySelectorAll('label').forEach(label => {
+                    label.classList.remove('selected-correct', 'selected-incorrect', 'unselected-correct');
+                });
+
+                const correctLabelElement = optionsDiv.querySelector(`input[name="${nameAttribute}"][value="${item.c}"]`);
+                if (!correctLabelElement) return;
+                const correctLabel = correctLabelElement.closest('label');
+                if (!correctLabel) return;
+                
+                if (selectedOption) {
+                    const selectedValue = parseInt(selectedOption.value);
+                    const selectedLabel = selectedOption.closest('label');
+                    if (!selectedLabel) return;
+
+                    if (selectedValue === item.c) {
+                        score++;
+                        card.classList.add('correct-card');
+                        selectedLabel.classList.add('selected-correct');
+                    } else {
+                        card.classList.add('incorrect-card');
+                        selectedLabel.classList.add('selected-incorrect');
+                        correctLabel.classList.add('unselected-correct'); 
+                    }
+                } else {
+                    card.classList.add('incorrect-card');
+                    correctLabel.classList.add('unselected-correct'); 
+                }
+                
+                explanationDiv.style.display = 'block'; 
+            });
+
+            resultDiv.style.display = 'block';
+            const scorePercentage = totalQuestions > 0 ? (score / totalQuestions) * 100 : 0;
+            resultDiv.style.backgroundColor = scorePercentage >= 70 ? '#d4edda' : '#f8d7da';
+            resultDiv.style.color = scorePercentage >= 70 ? '#155724' : '#721c24';
+            resultDiv.innerHTML = `
+                <h2>Kết Quả Tổng Hợp:</h2>
+                <p>Bạn đã trả lời đúng <strong>${score}/${totalQuestions}</strong> câu.</p>
+                <p>Tỷ lệ: <strong>${scorePercentage.toFixed(2)}%</strong></p>
+            `;
+
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        } catch(error) {
+             const resultDiv = document.getElementById('result');
+             if (resultDiv) {
+                 resultDiv.style.display = 'block';
+                 resultDiv.innerHTML = "<p style='color:red;'>Đã xảy ra lỗi khi chấm điểm. Vui lòng kiểm tra console (F12).</p>";
+             }
+        }
+    }
+
+    // Hàm làm lại bài
+    function resetQuiz() {
+         try {
+            const form = document.getElementById('quizForm');
+             if (form) form.reset();
+            const resultDiv = document.getElementById('result');
+             if (resultDiv) resultDiv.style.display = 'none';
+            
+            document.querySelectorAll('.question-card').forEach(card => {
+                card.classList.remove('incorrect-card', 'correct-card');
+            });
+            document.querySelectorAll('.options label').forEach(label => {
+                label.classList.remove('selected-correct', 'selected-incorrect', 'unselected-correct');
+            });
+            document.querySelectorAll('.explanation').forEach(exp => {
+                exp.style.display = 'none';
+            });
+
+            // Tải lại quiz để có thứ tự câu hỏi mới
+            renderQuiz();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (error) {
+            console.error("Error during resetQuiz:", error);
+        }
+    }
+
+    // Sử dụng DOMContentLoaded để đảm bảo HTML sẵn sàng
+    document.addEventListener('DOMContentLoaded', renderQuiz);
+
+</script>
+
+</body>
+</html>
